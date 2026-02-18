@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* UniAdvisor Design System
+   Brand Colors:
+   - Primary: #86c2b7 (teal)
+   - Secondary: #b5c69f (sage green)
+   - Heading: #cf872e (warm orange)
+   - Body: #000000
+*/
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --primary: 169 35% 64%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 88 28% 70%;
+    --secondary-foreground: 0 0% 0%;
+    
+    --accent: 28 62% 49%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Surfaces */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    
+    /* Muted elements */
+    --muted: 160 20% 96%;
+    --muted-foreground: 0 0% 40%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & inputs */
+    --border: 169 20% 85%;
+    --input: 169 20% 85%;
+    --ring: 169 35% 64%;
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 169 35% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 20% 96%;
+    --sidebar-accent-foreground: 0 0% 20%;
+    --sidebar-border: 169 20% 90%;
+    --sidebar-ring: 169 35% 64%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 0 0% 95%;
+    
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 95%;
+    
+    --primary: 169 35% 64%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 88 28% 70%;
+    --secondary-foreground: 0 0% 0%;
+    
+    --muted: 220 15% 18%;
+    --muted-foreground: 0 0% 60%;
+    
+    --accent: 28 62% 49%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 95%;
+    
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 169 35% 64%;
+    
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 169 35% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 169 35% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-heading;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-semibold leading-snug;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-medium;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,297 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Layout } from "@/components/layout/Layout";
+import { useGalleryItems } from "@/sanity/hooks";
+import { urlFor } from "@/sanity/client";
+import {
+  GraduationCap,
+  Calendar,
+  Users,
+  BookOpen,
+  Award,
+  Globe,
+  Heart,
+  FileText,
+  Trophy,
+  X
+} from "lucide-react";
+
+// Icon mapping
+const iconMap: Record<string, any> = {
+  GraduationCap,
+  Calendar,
+  Users,
+  BookOpen,
+  Award,
+  Globe,
+  Heart,
+  FileText,
+  Trophy
+};
+
+// Category styling - matches reference design
+const categoryStyles: Record<string, { bg: string; text: string; cardBg: string }> = {
+  achievements: {
+    bg: "bg-primary/20",
+    text: "text-primary",
+    cardBg: "inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-60 group-hover:opacity-90 transition-opacity duration-300"
+  },
+  events: {
+    bg: "bg-primary/20",
+    text: "text-primary",
+    cardBg: " inset-0 bg-gradient-to-t bg-primary/5 to-primary/5 group-hover:bg-primary/10 transition-colors duration-300"
+  },
+  community: {
+    bg: "bg-primary/20",
+    text: "text-primary",
+    cardBg: "bg-gradient-to-br from-orange-50/80 to-white"
+  },
+  services: {
+    bg: "bg-primary/20",
+    text: "text-primary",
+    cardBg: "bg-gradient-to-br from-red-50/80 to-white"
+  }
+};
+
+// Default gallery items (fallback when Sanity is empty)
+const defaultGalleryItems = [
+  { cardKey: "student-success-stories", title: "Student Success Stories", description: "Celebrating our students' acceptance letters from top universities worldwide.", category: "achievements", icon: "GraduationCap" },
+  { cardKey: "workshop-sessions", title: "Workshop Sessions", description: "Interactive workshops helping students prepare for their application journey.", category: "events", icon: "Calendar" },
+  { cardKey: "team-collaboration", title: "Team Collaboration", description: "Our dedicated team working together to support student success.", category: "community", icon: "Users" },
+  { cardKey: "award-ceremonies", title: "Award Ceremonies", description: "Recognizing outstanding achievements and milestones in student journeys.", category: "achievements", icon: "Award" },
+  { cardKey: "global-reach", title: "Global Reach", description: "Students from around the world achieving their academic dreams.", category: "community", icon: "Globe" },
+  { cardKey: "student-support", title: "Student Support", description: "One-on-one consultations providing personalized guidance and support.", category: "community", icon: "Heart" },
+  { cardKey: "application-reviews", title: "Application Reviews", description: "Expert review sessions helping students perfect their applications.", category: "services", icon: "FileText" },
+  { cardKey: "graduation-celebrations", title: "Graduation Celebrations", description: "Celebrating our students as they embark on their university journey.", category: "achievements", icon: "Trophy" },
+  { cardKey: "test-preparation", title: "Test Preparation", description: "Comprehensive test prep sessions for SAT, ACT, and other standardized tests.", category: "services", icon: "BookOpen" },
+];
+
+const Gallery = () => {
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [selectedItem, setSelectedItem] = useState<any>(null);
+  const { data: galleryItems } = useGalleryItems();
+
+  // Merge Sanity data with defaults:
+  // - Sanity item with matching cardKey overrides that specific default card
+  // - Unmatched defaults still show unchanged
+  // - New Sanity items (no cardKey / new card) are added at the end
+  const items = (() => {
+    if (!galleryItems || galleryItems.length === 0) return defaultGalleryItems;
+
+    // Replace matching defaults with Sanity versions (match by cardKey)
+    const merged = defaultGalleryItems.map(defaultItem => {
+      const sanityMatch = galleryItems.find(
+        (s: any) => s.cardKey === defaultItem.cardKey
+      );
+      // Always keep default category so filters keep working
+      return sanityMatch ? { ...defaultItem, ...sanityMatch, category: defaultItem.category } : defaultItem;
+    });
+
+    // Add any brand-new Sanity items that have no cardKey (completely new cards)
+    const brandNew = galleryItems.filter(
+      (s: any) => !s.cardKey || !defaultGalleryItems.some(d => d.cardKey === s.cardKey)
+    );
+
+    return [...merged, ...brandNew];
+  })();
+
+  const filters = [
+    { value: "all", label: "All" },
+    { value: "achievements", label: "Achievements" },
+    { value: "events", label: "Events" },
+    { value: "community", label: "Community" },
+    { value: "services", label: "Services" }
+  ];
+
+  const filteredItems = activeFilter === "all"
+    ? items
+    : items.filter((item: any) => item.category === activeFilter);
+
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="section-padding bg-gradient-to-br from-primary/10 via-background to-secondary/5">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-heading mb-6">
+              Our Gallery
+            </h1>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Explore moments from our journey helping students achieve their academic dreams.
+              From success stories to community events, see how we make a difference.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Filters */}
+      <section className="py-1.5 mb-12">
+        <div className="container-custom">
+          <div className="flex flex-wrap justify-center gap-3">
+            {filters.map((filter) => (
+              <button
+                key={filter.value}
+                onClick={() => setActiveFilter(filter.value)}
+                className={`
+                  px-5 py-1.5 rounded-full bg-muted font-medium text-md transition-all duration-200
+                  ${activeFilter === filter.value
+                    ? "bg-primary text-primary-foreground shadow-md scale-105"
+                    : "bg-card text-muted-foreground"
+                  }
+                `}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Grid */}
+      <section className="section-padding pt-0">
+        <div className="container-custom">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredItems.map((item: any, index: number) => {
+              const Icon = iconMap[item.icon] || BookOpen;
+              const categoryStyle = categoryStyles[item.category] || categoryStyles.services;
+
+              return (
+                <motion.div
+                  key={item._id || index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  onClick={() => setSelectedItem(item)}
+                  className={`group relative rounded-2xl p-8 border border-slate-250 hover:shadow-lg transition-all duration-300 cursor-pointer ${categoryStyle.cardBg}`}
+                >
+                  {/* Image or Icon */}
+                  <div className="mb-4">
+                    {item.image ? (
+                      <div className="w-full h-48 rounded-xl overflow-hidden">
+                        <img
+                          src={urlFor(item.image).width(400).height(200).fit("crop").url()}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                    ) : (
+                      <div className="py-4 flex justify-center">
+                        <div className="w-20 h-20 rounded-xl bg-white shadow-sm border border-gray-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                          <Icon size={38} className="text-primary" strokeWidth={1.5} />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Category Badge */}
+                  <div className="mb-4">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${categoryStyle.bg} ${categoryStyle.text}`}>
+                      {item.category.charAt(0).toUpperCase() + item.category.slice(1)}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <h3 className="text-xl font-semibold text-heading font-heading">
+                    {item.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {filteredItems.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground text-lg">
+                No gallery items found in this category.
+              </p>
+            </div>
+          )}
+        </div>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selectedItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedItem(null)}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            >
+              <div className="p-8">
+                {/* Header with Icon, Badge and Close Button */}
+                <div className="flex items-start justify-between mb-6">
+                  <div className="flex items-start gap-4">
+                    {/* Icon */}
+                    <div className={`w-12 h-12 rounded-xl border border-gray-100 flex items-center justify-center flex-shrink-0 bg-primary/10`}>
+                      {(() => {
+                        const Icon = iconMap[selectedItem.icon] || BookOpen;
+                        return <Icon size={28} className="text-primary" strokeWidth={1.5} />;
+                      })()}
+                    </div>
+                    {/* Badge and Title */}
+                    <div>
+                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${categoryStyles[selectedItem.category]?.bg || categoryStyles.services.bg} ${categoryStyles[selectedItem.category]?.text || categoryStyles.services.text}`}>
+                        {selectedItem.category.charAt(0).toUpperCase() + selectedItem.category.slice(1)}
+                      </span>
+                      <h2 className="text-2xl font-bold text-heading mt-3 font-heading">
+                        {selectedItem.title}
+                      </h2>
+                    </div>
+                  </div>
+                  {/* Close Button */}
+                  <button
+                    onClick={() => setSelectedItem(null)}
+                    className="p-1 border-2 border-primary hover:bg-gray-100 rounded-full transition-colors flex-shrink-0"
+                  >
+                    <X size={16} className="text-muted-foreground" />
+                  </button>
+                </div>
+
+                {/* Description */}
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  {selectedItem.description}
+                </p>
+
+                {/* Image or Large Icon Preview */}
+                {selectedItem.image ? (
+                  <div className="rounded-xl overflow-hidden border border-gray-200">
+                    <img
+                      src={urlFor(selectedItem.image).width(600).height(350).fit("crop").url()}
+                      alt={selectedItem.title}
+                      className="w-full h-64 object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className={`rounded-xl p-16 border border-gray-200 flex items-center justify-center ${categoryStyles[selectedItem.category]?.cardBg || categoryStyles.services.cardBg}`}>
+                    {(() => {
+                      const Icon = iconMap[selectedItem.icon] || BookOpen;
+                      return <Icon size={80} className="text-primary opacity-80" strokeWidth={1.5} />;
+                    })()}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </section>
+    </Layout>
+  );
+};
+
+export default Gallery;

@@ -45,9 +45,15 @@ const About = () => {
 
   const values = (() => {
     if (!sanityValues?.length) return defaultValues;
-    const merged = defaultValues.map(defaultItem => {
-      const sanityMatch = sanityValues.find((s: any) => s.cardKey === defaultItem.cardKey);
-      return sanityMatch ? { ...defaultItem, ...sanityMatch } : defaultItem;
+    const merged = defaultValues.map(def => {
+      const s = sanityValues.find((d: any) => d.cardKey === def.cardKey);
+      if (!s) return def;
+      return {
+        ...def,
+        title:       s.title       || def.title,
+        description: s.description || def.description,
+        icon:        s.icon        ? (iconMap[s.icon] || def.icon) : def.icon,
+      };
     });
     const brandNew = sanityValues.filter(
       (s: any) => !s.cardKey || !defaultValues.some(d => d.cardKey === s.cardKey)
@@ -56,9 +62,16 @@ const About = () => {
   })();
   const team = (() => {
     if (!sanityTeam?.length) return defaultTeam;
-    const merged = defaultTeam.map(defaultItem => {
-      const sanityMatch = sanityTeam.find((s: any) => s.cardKey === defaultItem.cardKey);
-      return sanityMatch ? { ...defaultItem, ...sanityMatch } : defaultItem;
+    const merged = defaultTeam.map(def => {
+      const s = sanityTeam.find((d: any) => d.cardKey === def.cardKey);
+      if (!s) return def;
+      return {
+        ...def,
+        name:  s.name  || def.name,
+        role:  s.role  || def.role,
+        bio:   s.bio   || def.bio,
+        image: s.image || null,
+      };
     });
     const brandNew = sanityTeam.filter(
       (s: any) => !s.cardKey || !defaultTeam.some(d => d.cardKey === s.cardKey)

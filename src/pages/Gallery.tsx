@@ -83,8 +83,16 @@ const Gallery = () => {
       const sanityMatch = galleryItems.find(
         (s: any) => s.cardKey === defaultItem.cardKey
       );
-      // Always keep default category so filters keep working
-      return sanityMatch ? { ...defaultItem, ...sanityMatch, category: defaultItem.category } : defaultItem;
+      if (!sanityMatch) return defaultItem;
+      return {
+        ...defaultItem,
+        title:       sanityMatch.title       || defaultItem.title,
+        description: sanityMatch.description || defaultItem.description,
+        icon:        sanityMatch.icon        || defaultItem.icon,
+        image:       sanityMatch.image       || null,
+        // Keep default category so filters keep working
+        category:    defaultItem.category,
+      };
     });
 
     // Add any brand-new Sanity items that have no cardKey (completely new cards)

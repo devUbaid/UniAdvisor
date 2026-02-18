@@ -104,11 +104,11 @@ export const Footer = () => {
             <h4 className="font-heading font-semibold text-foreground mb-4">Quick Links</h4>
             <ul className="space-y-3">
               {[
-                { name: "About Us", path: "/about" },
-                { name: "Services", path: "/services" },
-                { name: "Resources", path: "/resources" },
-                { name: "Testimonials", path: "/testimonials" },
-                { name: "FAQs", path: "/faqs" },
+                { name: siteSettings?.footerLink1 || "About Us",     path: "/about" },
+                { name: siteSettings?.footerLink2 || "Services",     path: "/services" },
+                { name: siteSettings?.footerLink3 || "Resources",    path: "/resources" },
+                { name: siteSettings?.footerLink4 || "Testimonials", path: "/testimonials" },
+                { name: siteSettings?.footerLink5 || "FAQs",         path: "/faqs" },
               ].map((link) => (
                 <li key={link.path}>
                   <Link

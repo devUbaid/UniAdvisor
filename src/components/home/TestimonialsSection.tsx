@@ -14,9 +14,17 @@ export const TestimonialsSection = () => {
 
   const testimonials = (() => {
     if (!sanityTestimonials?.length) return defaultTestimonials;
-    const merged = defaultTestimonials.map(defaultItem => {
-      const sanityMatch = sanityTestimonials.find((s: any) => s.cardKey === defaultItem.cardKey);
-      return sanityMatch ? { ...defaultItem, ...sanityMatch } : defaultItem;
+    const merged = defaultTestimonials.map(def => {
+      const s = sanityTestimonials.find((d: any) => d.cardKey === def.cardKey);
+      if (!s) return def;
+      return {
+        ...def,
+        name:       s.name       || def.name,
+        university: s.university || def.university,
+        quote:      s.quote      || def.quote,
+        rating:     s.rating     || def.rating,
+        image:      s.image      || null,
+      };
     });
     return merged;
   })();

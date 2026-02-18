@@ -22,8 +22,7 @@ const App = () => (
       <Toaster />
       <Sonner />
 
-      {/* IMPORTANT: basename MUST match vite.config.ts base */}
-      <BrowserRouter basename="/uniadvisor">
+      <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />

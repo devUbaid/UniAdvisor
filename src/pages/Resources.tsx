@@ -4,6 +4,12 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Calendar } from "lucide-react";
 import { useResourceItems } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
+import essayWritingImg from "@/assets/Essay writing.jpeg";
+import testPrepImg from "@/assets/Test Prep.jpeg";
+import applicationTipsImg from "@/assets/Application Tips.jpeg";
+import admissionsStrategyImg from "@/assets/Admission Strategy.jpeg";
+import interviewPrepImg from "@/assets/Interview Prep.jpeg";
+import planningImg from "@/assets/Planning.jpeg";
 
 // Default resource items (fallback when Sanity is empty)
 const defaultArticles = [
@@ -14,6 +20,7 @@ const defaultArticles = [
     category: "Essay Writing",
     date: "Jan 10, 2026",
     readMoreLink: "#",
+    image: essayWritingImg,
   },
   {
     cardKey: "ace-the-sat",
@@ -22,6 +29,7 @@ const defaultArticles = [
     category: "Test Prep",
     date: "Jan 8, 2026",
     readMoreLink: "#",
+    image: testPrepImg,
   },
   {
     cardKey: "extracurricular-activities",
@@ -30,6 +38,7 @@ const defaultArticles = [
     category: "Application Tips",
     date: "Jan 5, 2026",
     readMoreLink: "#",
+    image: applicationTipsImg,
   },
   {
     cardKey: "early-vs-regular-decision",
@@ -38,6 +47,7 @@ const defaultArticles = [
     category: "Admissions Strategy",
     date: "Jan 3, 2026",
     readMoreLink: "#",
+    image: admissionsStrategyImg,
   },
   {
     cardKey: "university-interviews",
@@ -46,6 +56,7 @@ const defaultArticles = [
     category: "Interview Prep",
     date: "Dec 28, 2025",
     readMoreLink: "#",
+    image: interviewPrepImg,
   },
   {
     cardKey: "application-timeline",
@@ -54,6 +65,7 @@ const defaultArticles = [
     category: "Planning",
     date: "Dec 20, 2025",
     readMoreLink: "#",
+    image: planningImg,
   },
 ];
 
@@ -86,7 +98,7 @@ const Resources = () => {
         excerpt:      s.excerpt      || def.excerpt,
         category:     s.category     || def.category,
         date:         s.date         || def.date,
-        image:        s.image        || null,
+        image:        s.image        || def.image || null,
         readMoreLink: s.readMoreLink || def.readMoreLink,
       };
     });
@@ -133,7 +145,7 @@ const Resources = () => {
                 {article.image ? (
                   <div className="aspect-[16/9] overflow-hidden">
                     <img
-                      src={urlFor(article.image).width(600).height(340).fit("crop").url()}
+                      src={typeof article.image === 'string' ? article.image : urlFor(article.image).width(600).height(340).fit("crop").url()}
                       alt={article.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />

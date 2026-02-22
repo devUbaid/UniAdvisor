@@ -13,6 +13,11 @@ import {
 } from "lucide-react";
 import { useServices } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
+import admissionCounsellingImg from "@/assets/Admission counselling.jpg.jpeg";
+import testPreparationImg from "@/assets/Test preparation.jpg.jpeg";
+import applicationAssistanceImg from "@/assets/Application assistance.jpg.jpeg";
+import scholarshipImg from "@/assets/Scholarship.jpg.jpeg";
+import interviewCoachingImg from "@/assets/Interview coaching.jpeg";
 
 // Icon mapping
 const iconMap: Record<string, any> = {
@@ -37,6 +42,7 @@ const defaultServices = [
       "Maximizing your extracurricular profile",
       "Strategic application timeline planning",
     ],
+    image: admissionCounsellingImg,
   },
   {
     cardKey: "test-prep",
@@ -50,6 +56,7 @@ const defaultServices = [
       "One-on-one tutoring sessions",
       "Score improvement guarantee",
     ],
+    image: testPreparationImg,
   },
   {
     cardKey: "application",
@@ -63,6 +70,7 @@ const defaultServices = [
       "Document compilation",
       "Application review and feedback",
     ],
+    image: applicationAssistanceImg,
   },
   {
     cardKey: "scholarship",
@@ -76,6 +84,7 @@ const defaultServices = [
       "Award letter negotiation support",
       "Deadline tracking and reminders",
     ],
+    image: scholarshipImg,
   },
   {
     cardKey: "interview",
@@ -89,6 +98,7 @@ const defaultServices = [
       "Virtual interview training",
       "Personalized feedback reports",
     ],
+    image: interviewCoachingImg,
   },
 ];
 
@@ -119,7 +129,7 @@ const Services = () => {
           s.feature4 || def.features[3],
           s.feature5 || def.features[4],
         ],
-        image:    s.image || null,
+        image:    s.image || def.image || null,
         iconName: s.icon  || def.iconName,
       };
     });
@@ -196,7 +206,7 @@ const Services = () => {
                   {service.image ? (
                     <div className="aspect-video rounded-xl overflow-hidden">
                       <img
-                        src={urlFor(service.image).width(700).height(400).fit("crop").url()}
+                        src={typeof service.image === 'string' ? service.image : urlFor(service.image).width(700).height(400).fit("crop").url()}
                         alt={service.title}
                         className="w-full h-full object-cover"
                       />

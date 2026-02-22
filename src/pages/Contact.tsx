@@ -23,13 +23,13 @@ const Contact = () => {
 
   // Contact details — contactPage fields override, then fall back to Footer (siteSettings),
   // then hardcoded defaults. Admin only needs to enter contact info once (in Footer settings).
-  const siteAddress = siteSettings?.contactInfo?.address?.split('\n') ?? [];
-  const phone        = cp?.phone       || siteSettings?.contactInfo?.phone                 || "(555) 123-4567";
-  const emailAddr    = cp?.email       || siteSettings?.contactInfo?.email                 || "info@uniadvisor.com";
-  const addressLine1 = cp?.addressLine1 || siteAddress[0]                                 || "123 Education Avenue, Suite 100";
-  const addressLine2 = cp?.addressLine2 || siteAddress[1]                                 || "Academic City, AC 12345";
-  const officeHours1 = cp?.officeHours1 || siteSettings?.officeHours?.weekdays            || "Monday - Friday: 9:00 AM - 6:00 PM";
-  const officeHours2 = cp?.officeHours2 || siteSettings?.officeHours?.saturday            || "Saturday: 10:00 AM - 2:00 PM";
+  // const siteAddress = siteSettings?.contactInfo?.address?.split('\n') ?? [];
+  const phone        = cp?.phone       || siteSettings?.contactInfo?.phone                 || "+1 (914) 860-6950";
+  const emailAddr    = cp?.email       || siteSettings?.contactInfo?.email                 || "info@uniadvisor.us";
+  // const addressLine1 = cp?.addressLine1 || siteAddress[0]                                 || "123 Education Avenue, Suite 100";
+  // const addressLine2 = cp?.addressLine2 || siteAddress[1]                                 || "Academic City, AC 12345";
+  // const officeHours1 = cp?.officeHours1 || siteSettings?.officeHours?.weekdays            || "Monday - Friday: 9:00 AM - 6:00 PM";
+  // const officeHours2 = cp?.officeHours2 || siteSettings?.officeHours?.saturday            || "Saturday: 10:00 AM - 2:00 PM";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -195,7 +195,7 @@ const Contact = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
+                {/* <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <MapPin size={22} className="text-primary" />
                   </div>
@@ -219,14 +219,14 @@ const Contact = () => {
                       {officeHours2}
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
 
               {/* Map placeholder */}
               <div className="bg-muted rounded-2xl h-64 flex items-center justify-center">
                 <div className="text-center">
                   <MapPin size={40} className="text-primary/40 mx-auto mb-2" />
-                  <p className="text-muted-foreground text-sm">Map integration available</p>
+                  <p className="text-muted-foreground text-sm">Map </p>
                 </div>
               </div>
             </motion.div>

@@ -5,12 +5,48 @@ import { useTestimonials } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
 
 const defaultTestimonials = [
-  { cardKey: "sarah-m", quote: "I couldn't have navigated the college admissions process without UniAdvisor. Their personalized guidance and unwavering support made all the difference!", name: "Sarah M.", university: "Accepted to Harvard University", rating: 5 },
-  { cardKey: "john-d",  quote: "Thanks to UniAdvisor, I not only got into my dream school but also received a full scholarship. I'm forever grateful for their expertise and dedication.", name: "John D.", university: "Stanford University Student", rating: 5 },
-  { cardKey: "emily-r", quote: "The test prep program was exactly what I needed. My SAT score improved by over 200 points, opening doors I never thought possible.", name: "Emily R.", university: "MIT Class of 2024", rating: 5 },
-  { cardKey: "david-k", quote: "UniAdvisor's essay coaching transformed my application. The feedback was invaluable and helped me tell my story effectively.", name: "David K.", university: "Columbia University", rating: 5 },
-  { cardKey: "maria-g", quote: "As a first-generation college student, I was lost. UniAdvisor guided me through every step with patience and expertise.", name: "Maria G.", university: "Yale University", rating: 5 },
-  { cardKey: "alex-t",  quote: "The interview coaching gave me the confidence I needed. I walked into my Princeton interview prepared and calm.", name: "Alex T.", university: "Princeton University", rating: 5 },
+  { 
+    cardKey: "hk", 
+    quote: "A graduate of a program in journalism, wanted to enter a program that would give him a broad exposure to various types of media before choosing to focus on one. We were able to get him an exact match at a university on the East Coast of the US", 
+    name: "HK", 
+    university: "", 
+    rating: 5 
+  },
+  { 
+    cardKey: "ya", 
+    quote: "A graduate of the Bachelor of Engineering from King Abdul Aziz University in Saudi Arabia, expressed his desire to become a software engineer. We were able to get him admitted to a program in Computer Science. He has finished his studies and is employed by the Saudi Airline in Jeddah", 
+    name: "YA", 
+    university: "", 
+    rating: 5 
+  },
+  { 
+    cardKey: "vn", 
+    quote: "A graduate of an engineering program is now admitted and is studying towards a degree in Data Science in a mid-size university on the east coast of the US", 
+    name: "VN", 
+    university: "", 
+    rating: 5 
+  },
+  { 
+    cardKey: "ks", 
+    quote: "A graduate of the Bachelor of Pharmacy program from India expressed an interest in performing data analysis in clinical research. We helped him to identify a Master's program in Healthcare Informatics. Now, he is employed in Raritan, New Jersey with a pharmaceutical firm", 
+    name: "KS", 
+    university: "", 
+    rating: 5 
+  },
+  { 
+    cardKey: "sp", 
+    quote: "A student of Bachelor of Engineering had high scores on almost all of his subjects. In a career discussion with us, he expressed his interest in a program of cybersecurity. We were able to select a university that met his needs in terms of tuition and location. Now, he has graduated from the Master's program in Cybersecurity and is employed by an insurance company in Dallas, Texas", 
+    name: "SP", 
+    university: "", 
+    rating: 5 
+  },
+  { 
+    cardKey: "jk", 
+    quote: "A student of Bachelor of Commerce, from a remote place in India expressed an interest in preparing for a career in Information Technology. Using her academic performance, we were able to help her to get admitted to a leading university's Master of Science program in Information Technology. As JK was a hard worker, she was able to finish the program and is now employed by a bank in St. Louis, Missouri.", 
+    name: "JK", 
+    university: "", 
+    rating: 5 
+  },
 ];
 
 const Testimonials = () => {
@@ -23,9 +59,9 @@ const Testimonials = () => {
   const heroDescription = page?.heroDescription || "Real stories from students who achieved their academic dreams with our guidance and support.";
 
   const stats = [
-    { value: page?.stat1Value || "500+", label: page?.stat1Label || "Students Helped" },
+    { value: page?.stat1Value || "2000+", label: page?.stat1Label || "Students Helped" },
     { value: page?.stat2Value || "95%",  label: page?.stat2Label || "Acceptance Rate" },
-    { value: page?.stat3Value || "50+",  label: page?.stat3Label || "Top Universities" },
+    { value: page?.stat3Value || "100+",  label: page?.stat3Label || "Top Universities" },
     { value: page?.stat4Value || "$2M+", label: page?.stat4Label || "Scholarships Secured" },
   ];
 
@@ -134,7 +170,9 @@ const Testimonials = () => {
                   )}
                   <div>
                     <div className="font-semibold text-foreground">{testimonial.name}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.university}</div>
+                    {testimonial.university && (
+                      <div className="text-sm text-muted-foreground">{testimonial.university}</div>
+                    )}
                   </div>
                 </div>
               </motion.div>

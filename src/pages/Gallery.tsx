@@ -3,6 +3,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { useGalleryItems } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
+import successStoriesImg from "@/assets/Success Stories.jpeg";
+import workshopSessionImg from "@/assets/Workshop session.jpeg";
+import teamCollaborationImg from "@/assets/Team Collaboration.jpeg";
+import awardCeremoniesImg from "@/assets/Award Ceremonies.jpeg";
+import globalReachImg from "@/assets/Global Reach.jpeg";
+import studentSupportImg from "@/assets/Student Support.jpeg";
+import applicationReviewImg from "@/assets/Application Review.jpeg";
+import graduationCelebrationImg from "@/assets/Graduation Celebration.jpeg";
+import testPreparationImg from "@/assets/Test Preparation.jpeg";
 import {
   GraduationCap,
   Calendar,
@@ -13,7 +22,9 @@ import {
   Heart,
   FileText,
   Trophy,
-  X
+  X,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 // Icon mapping
@@ -54,21 +65,23 @@ const categoryStyles: Record<string, { bg: string; text: string; cardBg: string 
 };
 
 // Default gallery items (fallback when Sanity is empty)
+// Each item has its own unique images array. Add more images to enable carousel navigation.
 const defaultGalleryItems = [
-  { cardKey: "student-success-stories", title: "Student Success Stories", description: "Celebrating our students' acceptance letters from top universities worldwide.", category: "achievements", icon: "GraduationCap" },
-  { cardKey: "workshop-sessions", title: "Workshop Sessions", description: "Interactive workshops helping students prepare for their application journey.", category: "events", icon: "Calendar" },
-  { cardKey: "team-collaboration", title: "Team Collaboration", description: "Our dedicated team working together to support student success.", category: "community", icon: "Users" },
-  { cardKey: "award-ceremonies", title: "Award Ceremonies", description: "Recognizing outstanding achievements and milestones in student journeys.", category: "achievements", icon: "Award" },
-  { cardKey: "global-reach", title: "Global Reach", description: "Students from around the world achieving their academic dreams.", category: "community", icon: "Globe" },
-  { cardKey: "student-support", title: "Student Support", description: "One-on-one consultations providing personalized guidance and support.", category: "community", icon: "Heart" },
-  { cardKey: "application-reviews", title: "Application Reviews", description: "Expert review sessions helping students perfect their applications.", category: "services", icon: "FileText" },
-  { cardKey: "graduation-celebrations", title: "Graduation Celebrations", description: "Celebrating our students as they embark on their university journey.", category: "achievements", icon: "Trophy" },
-  { cardKey: "test-preparation", title: "Test Preparation", description: "Comprehensive test prep sessions for SAT, ACT, and other standardized tests.", category: "services", icon: "BookOpen" },
+  { cardKey: "student-success-stories", title: "Student Success Stories", description: "Celebrating our students' acceptance letters from top universities worldwide.", category: "achievements", icon: "GraduationCap", images: [successStoriesImg] },
+  { cardKey: "workshop-sessions", title: "Workshop Sessions", description: "Interactive workshops helping students prepare for their application journey.", category: "events", icon: "Calendar", images: [workshopSessionImg] },
+  { cardKey: "team-collaboration", title: "Team Collaboration", description: "Our dedicated team working together to support student success.", category: "community", icon: "Users", images: [teamCollaborationImg] },
+  { cardKey: "award-ceremonies", title: "Award Ceremonies", description: "Recognizing outstanding achievements and milestones in student journeys.", category: "achievements", icon: "Award", images: [awardCeremoniesImg] },
+  { cardKey: "global-reach", title: "Global Reach", description: "Students from around the world achieving their academic dreams.", category: "community", icon: "Globe", images: [globalReachImg] },
+  { cardKey: "student-support", title: "Student Support", description: "One-on-one consultations providing personalized guidance and support.", category: "community", icon: "Heart", images: [studentSupportImg] },
+  { cardKey: "application-reviews", title: "Application Reviews", description: "Expert review sessions helping students perfect their applications.", category: "services", icon: "FileText", images: [applicationReviewImg] },
+  { cardKey: "graduation-celebrations", title: "Graduation Celebrations", description: "Celebrating our students as they embark on their university journey.", category: "achievements", icon: "Trophy", images: [graduationCelebrationImg] },
+  { cardKey: "test-preparation", title: "Test Preparation", description: "Comprehensive test prep sessions for SAT, ACT, and other standardized tests.", category: "services", icon: "BookOpen", images: [testPreparationImg] },
 ];
 
 const Gallery = () => {
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedItem, setSelectedItem] = useState<any>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { data: galleryItems } = useGalleryItems();
 
   // Merge Sanity data with defaults:
@@ -84,12 +97,22 @@ const Gallery = () => {
         (s: any) => s.cardKey === defaultItem.cardKey
       );
       if (!sanityMatch) return defaultItem;
+      
+      // Handle images: prioritize 'images' array, fallback to 'image', then default
+      let itemImages = defaultItem.images;
+      if (sanityMatch.images && sanityMatch.images.length > 0) {
+        itemImages = sanityMatch.images;
+      } else if (sanityMatch.image) {
+        // Convert single image to array for consistency
+        itemImages = [sanityMatch.image];
+      }
+      
       return {
         ...defaultItem,
         title:       sanityMatch.title       || defaultItem.title,
         description: sanityMatch.description || defaultItem.description,
         icon:        sanityMatch.icon        || defaultItem.icon,
-        image:       sanityMatch.image       || null,
+        images:      itemImages,
         // Keep default category so filters keep working
         category:    defaultItem.category,
       };
@@ -173,15 +196,32 @@ const Gallery = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  onClick={() => setSelectedItem(item)}
+                  onClick={() => {
+                    setSelectedItem(item);
+                    setCurrentImageIndex(0); // Reset to first image
+                  }}
                   className={`group relative rounded-2xl p-8 border border-slate-250 hover:shadow-lg transition-all duration-300 cursor-pointer ${categoryStyle.cardBg}`}
                 >
                   {/* Image or Icon */}
                   <div className="mb-4">
-                    {item.image ? (
-                      <div className="w-full h-48 rounded-xl overflow-hidden">
+                    {(item.images && item.images.length > 0) ? (
+                      <div className="w-full h-64 rounded-xl overflow-hidden relative">
                         <img
-                          src={urlFor(item.image).width(400).height(200).fit("crop").url()}
+                          src={typeof item.images[0] === 'string' ? item.images[0] : urlFor(item.images[0]).width(600).height(300).fit("crop").url()}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        {/* Multiple images indicator */}
+                        {item.images.length > 1 && (
+                          <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-full">
+                            +{item.images.length - 1}
+                          </div>
+                        )}
+                      </div>
+                    ) : item.image ? (
+                      <div className="w-full h-64 rounded-xl overflow-hidden">
+                        <img
+                          src={typeof item.image === 'string' ? item.image : urlFor(item.image).width(600).height(300).fit("crop").url()}
                           alt={item.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
@@ -218,7 +258,7 @@ const Gallery = () => {
             <div className="text-center py-12">
               <p className="text-muted-foreground text-lg">
                 No gallery items found in this category.
-              </p>
+              </p>4
             </div>
           )}
         </div>
@@ -230,7 +270,10 @@ const Gallery = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedItem(null)}
+            onClick={() => {
+              setSelectedItem(null);
+              setCurrentImageIndex(0);
+            }}
             className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           >
             <motion.div
@@ -242,7 +285,7 @@ const Gallery = () => {
             >
               <div className="p-8">
                 {/* Header with Icon, Badge and Close Button */}
-                <div className="flex items-start justify-between mb-6">
+                <div className="flex items-start justify-between mb-4">
                   <div className="flex items-start gap-4">
                     {/* Icon */}
                     <div className={`w-12 h-12 rounded-xl border border-gray-100 flex items-center justify-center flex-shrink-0 bg-primary/10`}>
@@ -263,7 +306,10 @@ const Gallery = () => {
                   </div>
                   {/* Close Button */}
                   <button
-                    onClick={() => setSelectedItem(null)}
+                    onClick={() => {
+                      setSelectedItem(null);
+                      setCurrentImageIndex(0);
+                    }}
                     className="p-1 border-2 border-primary hover:bg-gray-100 rounded-full transition-colors flex-shrink-0"
                   >
                     <X size={16} className="text-muted-foreground" />
@@ -271,17 +317,76 @@ const Gallery = () => {
                 </div>
 
                 {/* Description */}
-                <p className="text-muted-foreground leading-relaxed mb-4">
+                <p className="text-muted-foreground leading-relaxed mb-3">
                   {selectedItem.description}
                 </p>
 
-                {/* Image or Large Icon Preview */}
-                {selectedItem.image ? (
+                {/* Image Carousel */}
+                {(selectedItem.images && selectedItem.images.length > 0) ? (
+                  <div className="relative rounded-xl overflow-hidden border border-gray-200">
+                    {/* Main Image */}
+                    <img
+                      src={typeof selectedItem.images[currentImageIndex] === 'string' 
+                        ? selectedItem.images[currentImageIndex] 
+                        : urlFor(selectedItem.images[currentImageIndex]).width(800).height(500).fit("crop").url()}
+                      alt={`${selectedItem.title} - Image ${currentImageIndex + 1}`}
+                      className="w-full h-96 object-cover"
+                    />
+                    
+                    {/* Navigation Arrows */}
+                    {selectedItem.images.length > 1 && (
+                      <>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCurrentImageIndex((prev) => 
+                              prev === 0 ? selectedItem.images.length - 1 : prev - 1
+                            );
+                          }}
+                          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-lg transition-all"
+                        >
+                          <ChevronLeft size={24} className="text-gray-700" />
+                        </button>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCurrentImageIndex((prev) => 
+                              prev === selectedItem.images.length - 1 ? 0 : prev + 1
+                            );
+                          }}
+                          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-lg transition-all"
+                        >
+                          <ChevronRight size={24} className="text-gray-700" />
+                        </button>
+                      </>
+                    )}
+                    
+                    {/* Image Indicators */}
+                    {selectedItem.images.length > 1 && (
+                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                        {selectedItem.images.map((_: any, index: number) => (
+                          <button
+                            key={index}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCurrentImageIndex(index);
+                            }}
+                            className={`w-2 h-2 rounded-full transition-all ${
+                              index === currentImageIndex 
+                                ? 'bg-white w-6' 
+                                : 'bg-white/50 hover:bg-white/75'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : selectedItem.image ? (
                   <div className="rounded-xl overflow-hidden border border-gray-200">
                     <img
-                      src={urlFor(selectedItem.image).width(600).height(350).fit("crop").url()}
+                      src={typeof selectedItem.image === 'string' ? selectedItem.image : urlFor(selectedItem.image).width(800).height(500).fit("crop").url()}
                       alt={selectedItem.title}
-                      className="w-full h-64 object-cover"
+                      className="w-full h-96 object-cover"
                     />
                   </div>
                 ) : (

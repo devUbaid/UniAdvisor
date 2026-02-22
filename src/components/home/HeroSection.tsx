@@ -6,6 +6,8 @@ import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carouse
 import { useEffect, useState } from "react";
 import type { CarouselApi } from "@/components/ui/carousel";
 import heroImage from "@/assets/hero-students.jpg";
+import heroSlide2 from "@/assets/heroSlide2.jpeg";
+import heroSlide3 from "@/assets/heroSlide3.jpeg";
 import { useHeroSlides } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
 
@@ -38,11 +40,11 @@ const defaultSlides: (HeroSlide & { cardKey: string })[] = [
     primaryButton:   { text: "Schedule Consultation", link: "/contact" },
     secondaryButton: { text: "Explore Services", link: "/services" },
     stats: [
-      { value: "500+",  label: "Students Helped" },
+      { value: "2000+",  label: "Students Helped" },
       { value: "95%",   label: "Success Rate"    },
-      { value: "50+",   label: "Top Universities"},
+      { value: "100+",   label: "Top Universities"},
     ],
-    floatingCard2: { icon: <Users size={20} className="text-secondary" />, title: "Expert Advisors", subtitle: "15+ Years Exp." },
+    floatingCard2: { icon: <Users size={20} className="text-secondary" />, title: "Expert Advisors", subtitle: "20+ Years Exp." },
     image: null,
   },
   {
@@ -53,12 +55,12 @@ const defaultSlides: (HeroSlide & { cardKey: string })[] = [
     primaryButton:   { text: "Get Started",          link: "/contact"      },
     secondaryButton: { text: "View Success Stories", link: "/testimonials" },
     stats: [
-      { value: "1000+", label: "Applications Reviewed" },
+      { value: "4500+", label: "Applications Reviewed" },
       { value: "98%",   label: "Satisfaction Rate"     },
       { value: "30+",   label: "Countries Served"      },
     ],
     floatingCard2: { icon: <Award size={20} className="text-primary" />, title: "Top Rankings", subtitle: "Ivy League Focus" },
-    image: null,
+    image: heroSlide2,
   },
   {
     cardKey: "slide-3",
@@ -73,7 +75,7 @@ const defaultSlides: (HeroSlide & { cardKey: string })[] = [
       { value: "100+",  label: "Universities"     },
     ],
     floatingCard2: { icon: <Users size={20} className="text-secondary" />, title: "Global Network", subtitle: "Worldwide Reach" },
-    image: null,
+    image: heroSlide3,
   },
 ];
 

@@ -182,5 +182,6 @@ export const galleryItemsQuery = `*[_type == "galleryItem"] | order(order asc){
   category,
   icon,
   image,
+  images,
   order
 }`

@@ -111,3 +111,15 @@ export interface ContactPage {
   contactInfoTitle: string
   contactInfoDescription: string
 }
+
+export interface GalleryItem {
+  _id: string
+  cardKey?: string
+  title: string
+  description: string
+  category: string
+  icon: string
+  image?: any  // Legacy single image field (for backward compatibility)
+  images?: any[]  // New multiple images array
+  order: number
+}

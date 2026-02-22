@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { GraduationCap, Target, Heart, Users } from "lucide-react";
 import { useAboutPage, useValues, useTeamMembers } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
+import arvindAcharyaImg from "@/assets/Arvind Acharya.jpeg";
 
 // Default values (fallback)
 const defaultValues = [
@@ -13,7 +14,7 @@ const defaultValues = [
 ];
 
 const defaultTeam = [
-  { cardKey: "sarah-johnson",  name: "Dr. Sarah Johnson", role: "Founder & CEO",         bio: "Former admissions officer at Harvard with 15+ years in higher education consulting." },
+  { cardKey: "Arvind-Acharya",  name: "Arvind Acharya", role: "Founder & CEO",         bio: "Global Head | University Affiliations & Admissions New Rochelle, NY, USA.", image: arvindAcharyaImg },
   { cardKey: "michael-chen",   name: "Michael Chen",       role: "Lead Consultant",       bio: "Stanford MBA graduate specializing in competitive admissions strategies and test preparation." },
   { cardKey: "emily-rodriguez", name: "Emily Rodriguez",   role: "Admissions Specialist", bio: "Expert in essay writing and application review with experience at top-20 universities." },
 ];
@@ -33,10 +34,10 @@ const About = () => {
   const missionP1       = aboutPage?.missionParagraph1 || "With years of experience and a deep understanding of the admissions landscape, we tailor our services to meet the unique needs of each student. From college selection to application assistance, we're committed to helping you achieve your academic aspirations.";
   const missionP2       = aboutPage?.missionParagraph2 || "We've helped countless students secure admissions to top universities worldwide through our personalized approach and proven strategies.";
   const stats = [
-    { value: aboutPage?.stat1Value || "500+", label: aboutPage?.stat1Label || "Students Helped" },
+    { value: aboutPage?.stat1Value || "2000+", label: aboutPage?.stat1Label || "Students Helped" },
     { value: aboutPage?.stat2Value || "95%",  label: aboutPage?.stat2Label || "Success Rate" },
-    { value: aboutPage?.stat3Value || "15+",  label: aboutPage?.stat3Label || "Years Experience" },
-    { value: aboutPage?.stat4Value || "50+",  label: aboutPage?.stat4Label || "Top Universities" },
+    { value: aboutPage?.stat3Value || "20+",  label: aboutPage?.stat3Label || "Years Experience" },
+    { value: aboutPage?.stat4Value || "100+",  label: aboutPage?.stat4Label || "Top Universities" },
   ];
   const valuesTitle     = aboutPage?.valuesTitle     || "Our Values";
   const valuesSubtitle  = aboutPage?.valuesSubtitle  || "The principles that guide our work and define our commitment to students.";
@@ -70,7 +71,7 @@ const About = () => {
         name:  s.name  || def.name,
         role:  s.role  || def.role,
         bio:   s.bio   || def.bio,
-        image: s.image || null,
+        image: s.image || def.image || null,
       };
     });
     const brandNew = sanityTeam.filter(
@@ -195,7 +196,7 @@ const About = () => {
                 {member.image ? (
                   <div className="w-32 h-32 rounded-full mx-auto mb-6 overflow-hidden">
                     <img
-                      src={urlFor(member.image).width(128).height(128).fit("crop").url()}
+                      src={typeof member.image === 'string' ? member.image : urlFor(member.image).width(128).height(128).fit("crop").url()}
                       alt={member.name}
                       className="w-full h-full object-cover"
                     />

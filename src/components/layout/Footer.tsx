@@ -1,20 +1,30 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Clock, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Facebook, Twitter, Linkedin, Instagram, Youtube, Send } from "lucide-react";
 import { useSiteSettings } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
 import logo from "@/assets/logo.png";
 
 // Default fallback content - shows when Sanity content is not available
 const defaultContactInfo = {
-  phone: "(555) 123-4567",
+  phone: "+1 (914) 860-6950",
   email: "info@uniadvisor.us",
-  address: "123 Education Ave, Suite 100\nAcademic City, AC 12345"
+  // address: "123 Education Ave, Suite 100\nAcademic City, AC 12345"
+};
+
+const defaultSocialMedia = {
+  facebook: "https://www.facebook.com/UniAdvisor",
+  twitter: "http://uniadvisor.us/",
+  linkedin: "http://uniadvisor.us/",
+  instagram: "http://uniadvisor.us/",
+  youtube: "http://uniadvisor.us/",
+  telegram: "http://uniadvisor.us/",
 };
 
 export const Footer = () => {
   const { data: siteSettings } = useSiteSettings();
 
   const contactInfo = siteSettings?.contactInfo || defaultContactInfo;
+  const socialMedia = siteSettings?.socialMedia || defaultSocialMedia;
 
   const footerTagline = siteSettings?.footerTagline ||
     "Your trusted partner in navigating the university admissions process. Expert guidance for your academic journey.";
@@ -52,9 +62,9 @@ export const Footer = () => {
               {footerTagline}
             </p>
             <div className="flex gap-4">
-              {siteSettings?.socialMedia?.facebook && (
+              {socialMedia?.facebook && (
                 <a
-                  href={siteSettings.socialMedia.facebook}
+                  href={socialMedia.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors"
@@ -63,20 +73,23 @@ export const Footer = () => {
                   <Facebook size={20} />
                 </a>
               )}
-              {siteSettings?.socialMedia?.twitter && (
+              {socialMedia?.twitter && (
                 <a
-                  href={siteSettings.socialMedia.twitter}
+                  href={socialMedia.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors"
-                  aria-label="Twitter"
+                  aria-label="X (Twitter)"
                 >
-                  <Twitter size={20} />
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                  </svg>
                 </a>
               )}
-              {siteSettings?.socialMedia?.linkedin && (
+              {socialMedia?.linkedin && (
                 <a
-                  href={siteSettings.socialMedia.linkedin}
+                  href={socialMedia.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors"
@@ -85,15 +98,37 @@ export const Footer = () => {
                   <Linkedin size={20} />
                 </a>
               )}
-              {siteSettings?.socialMedia?.instagram && (
+              {socialMedia?.instagram && (
                 <a
-                  href={siteSettings.socialMedia.instagram}
+                  href={socialMedia.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors"
                   aria-label="Instagram"
                 >
                   <Instagram size={20} />
+                </a>
+              )}
+              {socialMedia?.youtube && (
+                <a
+                  href={socialMedia.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  aria-label="YouTube"
+                >
+                  <Youtube size={20} />
+                </a>
+              )}
+              {socialMedia?.telegram && (
+                <a
+                  href={socialMedia.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  aria-label="Telegram"
+                >
+                  <Send size={20} />
                 </a>
               )}
             </div>
@@ -155,19 +190,19 @@ export const Footer = () => {
                   <span>{contactInfo.email}</span>
                 </li>
               )}
-              {contactInfo.address && (
+              {/* {contactInfo.address && (
                 <li className="flex items-start gap-3 text-muted-foreground text-sm">
                   <MapPin size={18} className="mt-0.5 flex-shrink-0 text-primary" />
                   <span dangerouslySetInnerHTML={{ __html: contactInfo.address.replace(/\n/g, '<br />') }} />
                 </li>
-              )}
-              <li className="flex items-start gap-3 text-muted-foreground text-sm">
+              )} */}
+              {/* <li className="flex items-start gap-3 text-muted-foreground text-sm">
                 <Clock size={18} className="mt-0.5 flex-shrink-0 text-primary" />
                 <span>
                   <span className="block whitespace-nowrap">{officeHours.weekdays}</span>
                   <span className="block whitespace-nowrap">{officeHours.saturday}</span>
                 </span>
-              </li>
+              </li> */}
             </ul>
           </div>
         </div>

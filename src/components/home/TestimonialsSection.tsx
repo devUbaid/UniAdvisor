@@ -4,9 +4,9 @@ import { useTestimonials } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
 
 const defaultTestimonials = [
-  { cardKey: "sarah-m", quote: "I couldn't have navigated the college admissions process without UniAdvisor. Their personalized guidance and unwavering support made all the difference!", name: "Sarah M.", university: "Accepted to Harvard University", rating: 5 },
-  { cardKey: "john-d",  quote: "Thanks to UniAdvisor, I not only got into my dream school but also received a full scholarship. I'm forever grateful for their expertise and dedication.", name: "John D.", university: "Stanford University Student", rating: 5 },
-  { cardKey: "emily-r", quote: "The test prep program was exactly what I needed. My SAT score improved by over 200 points, opening doors I never thought possible.", name: "Emily R.", university: "MIT Class of 2024", rating: 5 },
+  { cardKey: "hk", quote: "A graduate of a program in journalism, wanted to enter a program that would give him a broad exposure to various types of media before choosing to focus on one. We were able to get him an exact match at a university on the East Coast of the US", name: "HK", university: "", rating: 5 },
+  { cardKey: "ya", quote: "A graduate of the Bachelor of Engineering from King Abdul Aziz University in Saudi Arabia, expressed his desire to become a software engineer. We were able to get him admitted to a program in Computer Science. He has finished his studies and is employed by the Saudi Airline in Jeddah", name: "YA", university: "", rating: 5 },
+  { cardKey: "vn", quote: "A graduate of an engineering program is now admitted and is studying towards a degree in Data Science in a mid-size university on the east coast of the US", name: "VN", university: "", rating: 5 },
 ];
 
 export const TestimonialsSection = () => {
@@ -86,7 +86,9 @@ export const TestimonialsSection = () => {
                 )}
                 <div>
                   <div className="font-semibold text-foreground">{testimonial.name}</div>
-                  <div className="text-sm text-muted-foreground">{testimonial.university}</div>
+                  {testimonial.university && (
+                    <div className="text-sm text-muted-foreground">{testimonial.university}</div>
+                  )}
                 </div>
               </div>
             </motion.div>

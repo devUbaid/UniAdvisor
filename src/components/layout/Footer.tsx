@@ -2,29 +2,14 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Clock, Facebook, Twitter, Linkedin, Instagram, Youtube, Send } from "lucide-react";
 import { useSiteSettings } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
+import { DEFAULT_CONTACT, SOCIAL_LINKS } from "@/lib/constants";
 import logo from "@/assets/logo.png";
-
-// Default fallback content - shows when Sanity content is not available
-const defaultContactInfo = {
-  phone: "+1 (914) 860-6950",
-  email: "info@uniadvisor.us",
-  // address: "123 Education Ave, Suite 100\nAcademic City, AC 12345"
-};
-
-const defaultSocialMedia = {
-  facebook: "https://www.facebook.com/UniAdvisor",
-  twitter: "http://uniadvisor.us/",
-  linkedin: "http://uniadvisor.us/",
-  instagram: "http://uniadvisor.us/",
-  youtube: "http://uniadvisor.us/",
-  telegram: "http://uniadvisor.us/",
-};
 
 export const Footer = () => {
   const { data: siteSettings } = useSiteSettings();
 
-  const contactInfo = siteSettings?.contactInfo || defaultContactInfo;
-  const socialMedia = siteSettings?.socialMedia || defaultSocialMedia;
+  const contactInfo = siteSettings?.contactInfo || DEFAULT_CONTACT;
+  const socialMedia = siteSettings?.socialMedia || SOCIAL_LINKS;
 
   const footerTagline = siteSettings?.footerTagline ||
     "Your trusted partner in navigating the university admissions process. Expert guidance for your academic journey.";

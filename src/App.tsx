@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { DEFAULT_QUERY_OPTIONS } from "@/lib/constants";
 
 import Index from "./pages/Index";
 import About from "./pages/About";
@@ -14,7 +15,16 @@ import Contact from "./pages/Contact";
 import Gallery from "./pages/Gallery";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+// Configure QueryClient with sensible defaults
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: DEFAULT_QUERY_OPTIONS.staleTime,
+      refetchOnWindowFocus: DEFAULT_QUERY_OPTIONS.refetchOnWindowFocus,
+      retry: DEFAULT_QUERY_OPTIONS.retry,
+    },
+  },
+});
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

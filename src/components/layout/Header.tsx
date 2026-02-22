@@ -5,18 +5,8 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSiteSettings } from "@/sanity/hooks";
 import { urlFor } from "@/sanity/client";
+import { NAV_LINKS } from "@/lib/constants";
 import logo from "@/assets/logo.png";
-
-const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Services", path: "/services" },
-  { name: "Resources", path: "/resources" },
-  { name: "Gallery", path: "/gallery" },
-  { name: "Testimonials", path: "/testimonials" },
-  { name: "FAQs", path: "/faqs" },
-  { name: "Contact", path: "/contact" },
-];
 
 export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +50,7 @@ export const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
@@ -70,7 +60,7 @@ export const Header = () => {
                     : "text-foreground/80"
                 }`}
               >
-                {link.name}
+                {link.label}
               </Link>
             ))}
           </div>
@@ -103,7 +93,7 @@ export const Header = () => {
             className="lg:hidden bg-background border-t border-border"
           >
             <div className="container-custom py-4 flex flex-col gap-4">
-              {navLinks.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -113,7 +103,7 @@ export const Header = () => {
                       : "text-foreground/80"
                   }`}
                 >
-                  {link.name}
+                  {link.label}
                 </Link>
               ))}
               <Button asChild className="w-full mt-2">

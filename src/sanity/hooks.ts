@@ -1,89 +1,89 @@
 import { useQuery } from '@tanstack/react-query'
-import { client } from './client'
-import * as queries from './queries'
+import { sanityApi } from './api'
 
 // Custom hooks for fetching Sanity data
+// Now using centralized API layer with consistent error handling
 
 export const useSiteSettings = () => {
   return useQuery({
     queryKey: ['siteSettings'],
-    queryFn: () => client.fetch(queries.siteSettingsQuery),
+    queryFn: () => sanityApi.siteSettings.get(),
   })
 }
 
 export const useHeroSlides = () => {
   return useQuery({
     queryKey: ['heroSlides'],
-    queryFn: () => client.fetch(queries.heroSlidesQuery),
+    queryFn: () => sanityApi.hero.getSlides(),
   })
 }
 
 export const useServices = () => {
   return useQuery({
     queryKey: ['services'],
-    queryFn: () => client.fetch(queries.servicesQuery),
+    queryFn: () => sanityApi.services.getAll(),
   })
 }
 
 export const useTestimonials = () => {
   return useQuery({
     queryKey: ['testimonials'],
-    queryFn: () => client.fetch(queries.testimonialsQuery),
+    queryFn: () => sanityApi.testimonials.getAll(),
   })
 }
 
 export const useTeamMembers = () => {
   return useQuery({
     queryKey: ['teamMembers'],
-    queryFn: () => client.fetch(queries.teamMembersQuery),
+    queryFn: () => sanityApi.about.getTeamMembers(),
   })
 }
 
 export const useValues = () => {
   return useQuery({
     queryKey: ['values'],
-    queryFn: () => client.fetch(queries.valuesQuery),
+    queryFn: () => sanityApi.about.getValues(),
   })
 }
 
 export const useFAQs = () => {
   return useQuery({
     queryKey: ['faqs'],
-    queryFn: () => client.fetch(queries.faqsQuery),
+    queryFn: () => sanityApi.faqs.getAll(),
   })
 }
 
 export const useAboutPage = () => {
   return useQuery({
     queryKey: ['aboutPage'],
-    queryFn: () => client.fetch(queries.aboutPageQuery),
+    queryFn: () => sanityApi.about.getPage(),
   })
 }
 
 export const useCtaSection = () => {
   return useQuery({
     queryKey: ['ctaSection'],
-    queryFn: () => client.fetch(queries.ctaSectionQuery),
+    queryFn: () => sanityApi.cta.getData(),
   })
 }
 
 export const useContactPage = () => {
   return useQuery({
     queryKey: ['contactPage'],
-    queryFn: () => client.fetch(queries.contactPageQuery),
+    queryFn: () => sanityApi.contact.getPage(),
   })
 }
 
 export const useGalleryItems = () => {
   return useQuery({
     queryKey: ['galleryItems'],
-    queryFn: () => client.fetch(queries.galleryItemsQuery),
+    queryFn: () => sanityApi.gallery.getAll(),
   })
 }
 
 export const useResourceItems = () => {
   return useQuery({
     queryKey: ['resourceItems'],
-    queryFn: () => client.fetch(queries.resourceItemsQuery),
+    queryFn: () => sanityApi.resources.getAll(),
   })
 }

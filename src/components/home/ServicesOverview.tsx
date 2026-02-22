@@ -71,10 +71,10 @@ export const ServicesOverview = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-12 lg:mb-16"
         >
-          <h2>Our Services</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl">Our Services</h2>
+          <p className="mt-4 text-base lg:text-lg text-muted-foreground">
             Comprehensive support throughout your university application journey, 
             tailored to meet your unique needs and goals.
           </p>
@@ -86,14 +86,14 @@ export const ServicesOverview = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6"
         >
           {services.map((service, index) => (
             <motion.div
               key={service.title}
               variants={itemVariants}
-              className={`group relative bg-card rounded-2xl p-6 border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg ${
-                index === 0 ? "lg:col-span-2" : ""
+              className={`group relative bg-card rounded-xl lg:rounded-2xl p-5 lg:p-6 border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg ${
+                index === 0 ? "sm:col-span-2 lg:col-span-2" : ""
               }`}
             >
               <div className="flex flex-col h-full">
@@ -101,7 +101,7 @@ export const ServicesOverview = () => {
                   <service.icon size={24} className="text-primary" />
                 </div>
                 
-                <h3 className="text-lg font-semibold mb-2">{service.title}</h3>
+                <h3 className="text-base lg:text-lg font-semibold mb-2">{service.title}</h3>
                 <p className="text-muted-foreground text-sm flex-1 mb-4">
                   {service.description}
                 </p>

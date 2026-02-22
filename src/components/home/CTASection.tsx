@@ -36,17 +36,17 @@ export const CTASection = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative bg-card rounded-3xl p-8 md:p-12 lg:p-16 border border-border shadow-lg overflow-hidden"
+          className="relative bg-card rounded-2xl lg:rounded-3xl p-6 sm:p-8 md:p-12 lg:p-16 border border-border shadow-lg overflow-hidden"
         >
           {/* Background decoration */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/5 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-48 h-48 lg:w-64 lg:h-64 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-32 h-32 lg:w-48 lg:h-48 bg-secondary/5 rounded-full blur-3xl" />
 
-          <div className="relative grid lg:grid-cols-2 gap-12 items-center">
+          <div className="relative grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Content */}
-            <div className="space-y-6">
-              <h2>{title}</h2>
-              <p className="text-lg text-muted-foreground">{description}</p>
+            <div className="space-y-4 lg:space-y-6">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl">{title}</h2>
+              <p className="text-base lg:text-lg text-muted-foreground">{description}</p>
 
               <ul className="space-y-3">
                 {benefits.map((benefit) => (
@@ -59,13 +59,13 @@ export const CTASection = () => {
             </div>
 
             {/* CTA card */}
-            <div className="lg:text-center space-y-6">
-              <div className="inline-block bg-muted rounded-2xl p-8">
-                <div className="text-sm text-muted-foreground mb-2">{cardLabel}</div>
-                <div className="text-4xl font-bold text-heading font-heading mb-4">
+            <div className="space-y-4 lg:space-y-6">
+              <div className="bg-muted rounded-xl lg:rounded-2xl p-6 lg:p-8">
+                <div className="text-xs lg:text-sm text-muted-foreground mb-2">{cardLabel}</div>
+                <div className="text-3xl lg:text-4xl font-bold text-heading font-heading mb-3 lg:mb-4">
                   {cardTitle}
                 </div>
-                <p className="text-muted-foreground mb-6">{cardDescription}</p>
+                <p className="text-sm lg:text-base text-muted-foreground mb-4 lg:mb-6">{cardDescription}</p>
                 <Button size="lg" className="w-full" asChild>
                   <Link to={buttonLink} className="gap-2">
                     {buttonText}

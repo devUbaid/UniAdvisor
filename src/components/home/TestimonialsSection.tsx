@@ -37,16 +37,16 @@ export const TestimonialsSection = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-12 lg:mb-16"
         >
-          <h2>What Our Students Say</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl">What Our Students Say</h2>
+          <p className="mt-4 text-base lg:text-lg text-muted-foreground">
             Real success stories from students who achieved their academic dreams with our guidance.
           </p>
         </motion.div>
 
         {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
           {testimonials.map((testimonial: any, index: number) => (
             <motion.div
               key={testimonial.cardKey || testimonial.name}
@@ -54,7 +54,7 @@ export const TestimonialsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="relative bg-card rounded-2xl p-8 border border-border"
+              className="relative bg-card rounded-xl lg:rounded-2xl p-6 lg:p-8 border border-border"
             >
               {/* Quote Icon */}
               <div className="absolute -top-4 left-8">

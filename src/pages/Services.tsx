@@ -202,12 +202,13 @@ const Services = () => {
                 </div>
 
                 {/* Image or Icon Placeholder */}
-                <div className={`bg-muted rounded-2xl p-8 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
+                <div className={`bg-muted rounded-2xl p-0 md:p-5 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
                   {service.image ? (
                     <div className="aspect-video rounded-xl overflow-hidden">
                       <img
                         src={typeof service.image === 'string' ? service.image : urlFor(service.image).width(700).height(400).fit("crop").url()}
                         alt={service.title}
+                        loading="lazy"
                         className="w-full h-full object-cover"
                       />
                     </div>

@@ -67,7 +67,7 @@ const categoryStyles: Record<string, { bg: string; text: string; cardBg: string 
 // Default gallery items (fallback when Sanity is empty)
 // Each item has its own unique images array. Add more images to enable carousel navigation.
 const defaultGalleryItems = [
-  { cardKey: "student-success-stories", title: "Student Success Stories", description: "Celebrating our students' acceptance letters from top universities worldwide.", category: "achievements", icon: "GraduationCap", images: [successStoriesImg] },
+  { cardKey: "student-success-stories", title: "Student Success Stories", description: "Celebrating our student's acceptance letters from top universities worldwide.", category: "achievements", icon: "GraduationCap", images: [successStoriesImg] },
   { cardKey: "workshop-sessions", title: "Workshop Sessions", description: "Interactive workshops helping students prepare for their application journey.", category: "events", icon: "Calendar", images: [workshopSessionImg] },
   { cardKey: "team-collaboration", title: "Team Collaboration", description: "Our dedicated team working together to support student success.", category: "community", icon: "Users", images: [teamCollaborationImg] },
   { cardKey: "award-ceremonies", title: "Award Ceremonies", description: "Recognizing outstanding achievements and milestones in student journeys.", category: "achievements", icon: "Award", images: [awardCeremoniesImg] },
@@ -148,10 +148,10 @@ const Gallery = () => {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-heading mb-6">
+            <h1 className="text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-bold font-heading text-heading mb-4 md:mb-6">
               Our Gallery
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <p className="text-md md:text-base lg:text-lg text-muted-foreground leading-relaxed">
               Explore moments from our journey helping students achieve their academic dreams.
               From success stories to community events, see how we make a difference.
             </p>
@@ -160,15 +160,15 @@ const Gallery = () => {
       </section>
 
       {/* Filters */}
-      <section className="py-1.5 mb-12">
+      <section className="py-1.5 mb-8 md:mb-10 lg:mb-12">
         <div className="container-custom">
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3">
             {filters.map((filter) => (
               <button
                 key={filter.value}
                 onClick={() => setActiveFilter(filter.value)}
                 className={`
-                  px-5 py-1.5 rounded-full bg-muted font-medium text-md transition-all duration-200
+                  px-4 md:px-5 py-1.5 rounded-full bg-muted font-medium text-sm md:text-md transition-all duration-200
                   ${activeFilter === filter.value
                     ? "bg-primary text-primary-foreground shadow-md scale-105"
                     : "bg-card text-muted-foreground"
@@ -185,7 +185,7 @@ const Gallery = () => {
       {/* Gallery Grid */}
       <section className="section-padding pt-0">
         <div className="container-custom">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
             {filteredItems.map((item: any, index: number) => {
               const Icon = iconMap[item.icon] || BookOpen;
               const categoryStyle = categoryStyles[item.category] || categoryStyles.services;
@@ -200,15 +200,16 @@ const Gallery = () => {
                     setSelectedItem(item);
                     setCurrentImageIndex(0); // Reset to first image
                   }}
-                  className={`group relative rounded-2xl p-8 border border-slate-250 hover:shadow-lg transition-all duration-300 cursor-pointer ${categoryStyle.cardBg}`}
+                  className={`group relative rounded-xl lg:rounded-2xl p-4 md:p-5 lg:p-7 border border-slate-250 hover:shadow-lg transition-all duration-300 cursor-pointer ${categoryStyle.cardBg}`}
                 >
                   {/* Image or Icon */}
-                  <div className="mb-4">
+                  <div className="mb-3 md:mb-4">
                     {(item.images && item.images.length > 0) ? (
-                      <div className="w-full h-64 rounded-xl overflow-hidden relative">
+                      <div className="w-full h-48 md:h-56 lg:h-64 rounded-lg md:rounded-xl overflow-hidden relative">
                         <img
                           src={typeof item.images[0] === 'string' ? item.images[0] : urlFor(item.images[0]).width(600).height(300).fit("crop").url()}
                           alt={item.title}
+                          loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                         {/* Multiple images indicator */}
@@ -219,34 +220,35 @@ const Gallery = () => {
                         )}
                       </div>
                     ) : item.image ? (
-                      <div className="w-full h-64 rounded-xl overflow-hidden">
+                      <div className="w-full h-48 md:h-56 lg:h-64 rounded-lg md:rounded-xl overflow-hidden">
                         <img
                           src={typeof item.image === 'string' ? item.image : urlFor(item.image).width(600).height(300).fit("crop").url()}
                           alt={item.title}
+                          loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
                     ) : (
-                      <div className="py-4 flex justify-center">
-                        <div className="w-20 h-20 rounded-xl bg-white shadow-sm border border-gray-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                          <Icon size={38} className="text-primary" strokeWidth={1.5} />
+                      <div className="py-3 md:py-4 flex justify-center">
+                        <div className="w-16 h-16 md:w-20 md:h-20 rounded-lg md:rounded-xl bg-white shadow-sm border border-gray-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                          <Icon size={32} className="text-primary md:w-9 md:h-9" strokeWidth={1.5} />
                         </div>
                       </div>
                     )}
                   </div>
 
                   {/* Category Badge */}
-                  <div className="mb-4">
-                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${categoryStyle.bg} ${categoryStyle.text}`}>
+                  <div className="mb-3 md:mb-4">
+                    <span className={`inline-block px-2.5 md:px-3 py-1 rounded-full text-xs font-medium ${categoryStyle.bg} ${categoryStyle.text}`}>
                       {item.category.charAt(0).toUpperCase() + item.category.slice(1)}
                     </span>
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-semibold text-heading font-heading">
+                  <h3 className="text-lg md:text-xl font-semibold text-heading font-heading mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>
@@ -255,8 +257,8 @@ const Gallery = () => {
           </div>
 
           {filteredItems.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground text-lg">
+            <div className="text-center py-8 md:py-10 lg:py-12">
+              <p className="text-muted-foreground text-base md:text-lg">
                 No gallery items found in this category.
               </p>4
             </div>
@@ -281,25 +283,25 @@ const Gallery = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+              className="bg-white rounded-xl lg:rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
             >
-              <div className="p-8">
+              <div className="p-4 md:p-6 lg:p-7">
                 {/* Header with Icon, Badge and Close Button */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-start gap-4">
+                <div className="flex items-start justify-between mb-3 md:mb-4">
+                  <div className="flex items-start gap-3 md:gap-4">
                     {/* Icon */}
-                    <div className={`w-12 h-12 rounded-xl border border-gray-100 flex items-center justify-center flex-shrink-0 bg-primary/10`}>
+                    <div className={`w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl border border-gray-100 flex items-center justify-center flex-shrink-0 bg-primary/10`}>
                       {(() => {
                         const Icon = iconMap[selectedItem.icon] || BookOpen;
-                        return <Icon size={28} className="text-primary" strokeWidth={1.5} />;
+                        return <Icon size={24} className="text-primary md:w-7 md:h-7" strokeWidth={1.5} />;
                       })()}
                     </div>
                     {/* Badge and Title */}
                     <div>
-                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${categoryStyles[selectedItem.category]?.bg || categoryStyles.services.bg} ${categoryStyles[selectedItem.category]?.text || categoryStyles.services.text}`}>
+                      <span className={`inline-block px-2.5 md:px-3 py-1 rounded-full text-xs font-medium ${categoryStyles[selectedItem.category]?.bg || categoryStyles.services.bg} ${categoryStyles[selectedItem.category]?.text || categoryStyles.services.text}`}>
                         {selectedItem.category.charAt(0).toUpperCase() + selectedItem.category.slice(1)}
                       </span>
-                      <h2 className="text-2xl font-bold text-heading mt-3 font-heading">
+                      <h2 className="text-xl md:text-2xl font-bold text-heading mt-2 md:mt-3 font-heading">
                         {selectedItem.title}
                       </h2>
                     </div>
@@ -317,20 +319,21 @@ const Gallery = () => {
                 </div>
 
                 {/* Description */}
-                <p className="text-muted-foreground leading-relaxed mb-3">
+                <p className="text-xs md:text-sm text-muted-foreground leading-relaxed mb-3 md:mb-4">
                   {selectedItem.description}
                 </p>
 
                 {/* Image Carousel */}
                 {(selectedItem.images && selectedItem.images.length > 0) ? (
-                  <div className="relative rounded-xl overflow-hidden border border-gray-200">
+                  <div className="relative rounded-lg md:rounded-xl overflow-hidden border border-gray-200">
                     {/* Main Image */}
                     <img
                       src={typeof selectedItem.images[currentImageIndex] === 'string' 
                         ? selectedItem.images[currentImageIndex] 
                         : urlFor(selectedItem.images[currentImageIndex]).width(800).height(500).fit("crop").url()}
                       alt={`${selectedItem.title} - Image ${currentImageIndex + 1}`}
-                      className="w-full h-96 object-cover"
+                      loading="lazy"
+                      className="w-full h-80 md:h-80 lg:h-96 object-cover"
                     />
                     
                     {/* Navigation Arrows */}
@@ -386,7 +389,8 @@ const Gallery = () => {
                     <img
                       src={typeof selectedItem.image === 'string' ? selectedItem.image : urlFor(selectedItem.image).width(800).height(500).fit("crop").url()}
                       alt={selectedItem.title}
-                      className="w-full h-96 object-cover"
+                      loading="lazy"
+                      className="w-full h-80 md:h-96 object-cover"
                     />
                   </div>
                 ) : (

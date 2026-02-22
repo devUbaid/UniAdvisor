@@ -134,66 +134,80 @@ export const HeroSection = () => {
   }, [api]);
 
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+    <section className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center overflow-hidden py-8 lg:py-0">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-secondary/5 to-background" />
 
-      {/* Decorative blobs */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+      {/* Decorative blobs - reduced on mobile */}
+      <div className="absolute top-20 right-10 w-48 h-48 lg:w-72 lg:h-72 bg-primary/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 left-10 w-56 h-56 lg:w-96 lg:h-96 bg-secondary/10 rounded-full blur-3xl" />
 
       <div className="container-custom relative z-10 w-full">
         <Carousel setApi={setApi} className="w-full" opts={{ loop: true }}>
           <CarouselContent>
             {slides.map((slide, index) => (
               <CarouselItem key={index}>
-                <div className="grid lg:grid-cols-2 gap-12 items-center py-8">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center py-4 lg:py-8">
                   {/* Content */}
                   <motion.div
                     key={`content-${index}`}
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: current === index ? 1 : 0, y: current === index ? 0 : 30 }}
                     transition={{ duration: 0.6 }}
-                    className="space-y-8"
+                    className="space-y-4 lg:space-y-8"
                   >
-                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 lg:px-4 lg:py-2 bg-primary/10 rounded-full">
                       {slide.badge.icon}
-                      <span className="text-sm font-medium text-primary">{slide.badge.text}</span>
+                      <span className="text-xs lg:text-sm font-medium text-primary">{slide.badge.text}</span>
                     </div>
 
-                    <h1 className="text-balance">
+                    <h1 className="text-balance text-4xl md:text-4xl lg:text-5xl xl:text-6xl">
                       {slide.title.part1}{" "}
                       <span className="text-primary">{slide.title.highlight}</span>
                     </h1>
 
-                    <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
+                    <p className="text-md md:text-base lg:text-lg text-muted-foreground max-w-xl leading-relaxed">
                       {slide.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-4">
-                      <Button size="lg" asChild>
+                    {/* Image on mobile - shown after description */}
+                    <div className="lg:hidden">
+                      <div className="relative">
+                        <div className="bg-card rounded-xl shadow-lg p-2 border border-border">
+                          <img
+                            src={slide.image || heroImage}
+                            alt="Happy graduates celebrating their success"
+                            loading={index === 0 ? "eager" : "lazy"}
+                            className="aspect-[4/3] object-cover rounded-lg w-full"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row flex-wrap gap-3 lg:gap-4">
+                      <Button size="lg" className="w-full sm:w-auto" asChild>
                         <Link to={slide.primaryButton.link} className="gap-2">
                           {slide.primaryButton.text}
                           <ArrowRight size={18} />
                         </Link>
                       </Button>
-                      <Button variant="outline" size="lg" asChild>
+                      <Button variant="outline" size="lg" className="w-full sm:w-auto" asChild>
                         <Link to={slide.secondaryButton.link}>{slide.secondaryButton.text}</Link>
                       </Button>
                     </div>
 
                     {/* Stats */}
-                    <div className="grid grid-cols-3 gap-6 pt-8 border-t border-border">
+                    <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 pt-6 lg:pt-8 border-t border-border">
                       {slide.stats.map((stat, statIndex) => (
                         <div key={statIndex}>
-                          <div className="text-3xl font-bold text-heading font-heading">{stat.value}</div>
-                          <div className="text-sm text-muted-foreground">{stat.label}</div>
+                          <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-heading font-heading">{stat.value}</div>
+                          <div className="text-xs lg:text-sm text-muted-foreground">{stat.label}</div>
                         </div>
                       ))}
                     </div>
                   </motion.div>
 
-                  {/* Visual */}
+                  {/* Visual - Desktop only */}
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -202,19 +216,20 @@ export const HeroSection = () => {
                   >
                     <div className="relative">
                       {/* Main image card */}
-                      <div className="bg-card rounded-2xl shadow-lg p-4 border border-border">
+                      <div className="bg-card rounded-xl lg:rounded-2xl shadow-lg p-2 lg:p-4 border border-border">
                         <img
                           src={slide.image || heroImage}
                           alt="Happy graduates celebrating their success"
-                          className="aspect-[4/3] object-cover rounded-xl w-full"
+                          loading={index === 0 ? "eager" : "lazy"}
+                          className="aspect-[4/3] object-cover rounded-lg lg:rounded-xl w-full"
                         />
                       </div>
 
-                      {/* Floating card */}
+                      {/* Floating card - hidden on mobile for cleaner look */}
                       <motion.div
                         animate={{ y: [0, 10, 0] }}
                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-                        className="absolute -bottom-6 -left-6 bg-card rounded-xl shadow-lg p-4 border border-border z-10"
+                        className="hidden lg:block absolute -bottom-6 -left-6 bg-card rounded-xl shadow-lg p-4 border border-border z-10"
                       >
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
@@ -235,7 +250,7 @@ export const HeroSection = () => {
         </Carousel>
 
         {/* Carousel indicators */}
-        <div className="flex justify-center gap-2 mt-8">
+        <div className="flex justify-center gap-2 mt-6 lg:mt-8">
           {slides.map((_, index) => (
             <button
               key={index}

@@ -147,6 +147,7 @@ const Resources = () => {
                     <img
                       src={typeof article.image === 'string' ? article.image : urlFor(article.image).width(600).height(340).fit("crop").url()}
                       alt={article.title}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>

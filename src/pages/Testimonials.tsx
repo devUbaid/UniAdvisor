@@ -165,6 +165,7 @@ const Testimonials = () => {
                     <img
                       src={urlFor(testimonial.image).width(48).height(48).fit("crop").url()}
                       alt={testimonial.name}
+                      loading="lazy"
                       className="w-12 h-12 rounded-full object-cover flex-shrink-0"
                     />
                   )}

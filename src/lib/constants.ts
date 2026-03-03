@@ -18,11 +18,11 @@ export const DEFAULT_CONTACT = {
 // Social Media Links
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/UniAdvisor",
-  twitter: "https://twitter.com/uniadvisor",
-  x: "http://uniadvisor.us/",
-  linkedin: "https://www.linkedin.com/company/uniadvisor",
-  instagram: "https://www.instagram.com/uniadvisor",
-  youtube: "https://www.youtube.com/@uniadvisor",
+  twitter: "https://x.com/UniAdvisorUS",
+  // x: "https://x.com/UniAdvisorUS",
+  linkedin: "http://uniadvisor.us/",
+  instagram: "https://www.instagram.com/uniadvisorus/",
+  youtube: "https://www.youtube.com/@UniAdvisorUS",
   telegram: "http://uniadvisor.us/",
 } as const;
 

@@ -24,7 +24,8 @@ import {
   Trophy,
   X,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Play
 } from "lucide-react";
 
 // Icon mapping
@@ -61,7 +62,32 @@ const categoryStyles: Record<string, { bg: string; text: string; cardBg: string 
     bg: "bg-primary/20",
     text: "text-primary",
     cardBg: "bg-gradient-to-br from-red-50/80 to-white"
+  },
+  videos: {
+    bg: "bg-rose-100",
+    text: "text-rose-600",
+    cardBg: "bg-gradient-to-br from-rose-50/80 to-white"
   }
+};
+
+// Helper: extract YouTube video ID from various URL formats
+const getYouTubeId = (url: string): string | null => {
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/
+  );
+  return match ? match[1] : null;
+};
+
+// Helper: get YouTube thumbnail URL
+const getYouTubeThumbnail = (url: string): string => {
+  const id = getYouTubeId(url);
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "";
+};
+
+// Helper: get YouTube embed URL
+const getYouTubeEmbed = (url: string): string => {
+  const id = getYouTubeId(url);
+  return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : url;
 };
 
 // Default gallery items (fallback when Sanity is empty)
@@ -76,7 +102,10 @@ const defaultGalleryItems = [
   { cardKey: "application-reviews", title: "Application Reviews", description: "Expert review sessions helping students perfect their applications.", category: "services", icon: "FileText", images: [applicationReviewImg] },
   { cardKey: "graduation-celebrations", title: "Graduation Celebrations", description: "Celebrating our students as they embark on their university journey.", category: "achievements", icon: "Trophy", images: [graduationCelebrationImg] },
   { cardKey: "test-preparation", title: "Test Preparation", description: "Comprehensive test prep sessions for SAT, ACT, and other standardized tests.", category: "services", icon: "BookOpen", images: [testPreparationImg] },
-];
+  // Video items — replace videoUrl with your actual YouTube links
+  { cardKey: "intro-video", title: "Prof. Joe Alicastro discussing the role of technology", description: "Prof. Joe Alicastro showing the state-of-the-art equipment available for use of the graduate students for the Master of Media Production programme.", category: "videos", icon: "GraduationCap", images: [], videoUrl: "https://youtube.com/shorts/cafJ6qtpTh4?si=-JFV9VLp8s4yHyOm" },
+  { cardKey: "success-video", title: "A student discusses available facilities", description: "Hear directlyAn Indian student in the USA describing opportunities and the environment to improve technical skills and enhance learning.", category: "videos", icon: "Trophy", images: [], videoUrl: "https://youtube.com/shorts/oImc2F92gGw?si=9v2FkPPIxceI2Y3E" },  
+  { cardKey: "joe-background-video", title: "A brief background of Prof. Joe Alicastro", description: "Prof. Joe Alicastro discussing his background at the New York Film Academy before arriving at Sacred Heart University.", category: "videos", icon: "GraduationCap", images: [], videoUrl: "https://youtube.com/shorts/Tj4rqQ1Qrqw?si=_uMEAHqu4CequhTe" },];
 
 const Gallery = () => {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -113,8 +142,10 @@ const Gallery = () => {
         description: sanityMatch.description || defaultItem.description,
         icon:        sanityMatch.icon        || defaultItem.icon,
         images:      itemImages,
-        // Keep default category so filters keep working
-        category:    defaultItem.category,
+        // Use Sanity category if provided, else keep the default
+        category:    sanityMatch.category    || defaultItem.category,
+        // Use Sanity videoUrl if provided, else keep the default
+        videoUrl:    sanityMatch.videoUrl    || (defaultItem as any).videoUrl,
       };
     });
 
@@ -131,12 +162,22 @@ const Gallery = () => {
     { value: "achievements", label: "Achievements" },
     { value: "events", label: "Events" },
     { value: "community", label: "Community" },
-    { value: "services", label: "Services" }
+    { value: "services", label: "Services" },
+    { value: "videos", label: "Videos" }
   ];
 
-  const filteredItems = activeFilter === "all"
-    ? items
-    : items.filter((item: any) => item.category === activeFilter);
+  const filteredItems = (() => {
+    if (activeFilter !== "all") {
+      return items.filter((item: any) => item.category === activeFilter);
+    }
+    // "All" view: show max 2 cards per category in their natural order
+    const countPerCategory: Record<string, number> = {};
+    return items.filter((item: any) => {
+      const cat = item.category || "other";
+      countPerCategory[cat] = (countPerCategory[cat] || 0) + 1;
+      return countPerCategory[cat] <= 2;
+    });
+  })();
 
   return (
     <Layout>
@@ -149,7 +190,7 @@ const Gallery = () => {
             className="max-w-3xl mx-auto text-center"
           >
             <h1 className="text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-bold font-heading text-heading mb-4 md:mb-6">
-              Our Gallery
+              Our gallery
             </h1>
             <p className="text-md md:text-base lg:text-lg text-muted-foreground leading-relaxed">
               Explore moments from our journey helping students achieve their academic dreams.
@@ -204,7 +245,22 @@ const Gallery = () => {
                 >
                   {/* Image or Icon */}
                   <div className="mb-3 md:mb-4">
-                    {(item.images && item.images.length > 0) ? (
+                    {item.category === "videos" && item.videoUrl ? (
+                      // Video thumbnail with play button overlay
+                      <div className="w-full h-48 md:h-56 lg:h-64 rounded-lg md:rounded-xl overflow-hidden relative">
+                        <img
+                          src={getYouTubeThumbnail(item.videoUrl)}
+                          alt={item.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                          <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                            <Play size={24} className="text-rose-600 ml-1" fill="currentColor" />
+                          </div>
+                        </div>
+                      </div>
+                    ) : (item.images && item.images.length > 0) ? (
                       <div className="w-full h-48 md:h-56 lg:h-64 rounded-lg md:rounded-xl overflow-hidden relative">
                         <img
                           src={typeof item.images[0] === 'string' ? item.images[0] : urlFor(item.images[0]).width(600).height(300).fit("crop").url()}
@@ -231,7 +287,14 @@ const Gallery = () => {
                     ) : (
                       <div className="py-3 md:py-4 flex justify-center">
                         <div className="w-16 h-16 md:w-20 md:h-20 rounded-lg md:rounded-xl bg-white shadow-sm border border-gray-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                          <Icon size={32} className="text-primary md:w-9 md:h-9" strokeWidth={1.5} />
+                          {item.category === "videos" ? (
+                            <svg viewBox="0 0 24 24" className="w-9 h-9 md:w-10 md:h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <rect x="0" y="4" width="24" height="16" rx="4" fill="#FF0000" />
+                              <polygon points="9.5,8 9.5,16 16.5,12" fill="white" />
+                            </svg>
+                          ) : (
+                            <Icon size={32} className="text-primary md:w-9 md:h-9" strokeWidth={1.5} />
+                          )}
                         </div>
                       </div>
                     )}
@@ -290,8 +353,13 @@ const Gallery = () => {
                 <div className="flex items-start justify-between mb-3 md:mb-4">
                   <div className="flex items-start gap-3 md:gap-4">
                     {/* Icon */}
-                    <div className={`w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl border border-gray-100 flex items-center justify-center flex-shrink-0 bg-primary/10`}>
-                      {(() => {
+                    <div className={`w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl border border-gray-100 flex items-center justify-center flex-shrink-0 ${selectedItem.category === 'videos' ? 'bg-white' : 'bg-primary/10'}`}>
+                      {selectedItem.category === "videos" ? (
+                        <svg viewBox="0 0 24 24" className="w-7 h-7 md:w-8 md:h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="0" y="4" width="24" height="16" rx="4" fill="#FF0000" />
+                          <polygon points="9.5,8 9.5,16 16.5,12" fill="white" />
+                        </svg>
+                      ) : (() => {
                         const Icon = iconMap[selectedItem.icon] || BookOpen;
                         return <Icon size={24} className="text-primary md:w-7 md:h-7" strokeWidth={1.5} />;
                       })()}
@@ -324,7 +392,18 @@ const Gallery = () => {
                 </p>
 
                 {/* Image Carousel */}
-                {(selectedItem.images && selectedItem.images.length > 0) ? (
+                {selectedItem.category === "videos" && selectedItem.videoUrl ? (
+                  // Embedded YouTube player
+                  <div className="relative rounded-lg md:rounded-xl overflow-hidden border border-gray-200 aspect-video">
+                    <iframe
+                      src={getYouTubeEmbed(selectedItem.videoUrl)}
+                      title={selectedItem.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    />
+                  </div>
+                ) : (selectedItem.images && selectedItem.images.length > 0) ? (
                   <div className="relative rounded-lg md:rounded-xl overflow-hidden border border-gray-200">
                     {/* Main Image */}
                     <img

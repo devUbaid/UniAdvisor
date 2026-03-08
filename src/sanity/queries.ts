@@ -183,5 +183,6 @@ export const galleryItemsQuery = `*[_type == "galleryItem"] | order(order asc){
   icon,
   image,
   images,
+  videoUrl,
   order
 }`

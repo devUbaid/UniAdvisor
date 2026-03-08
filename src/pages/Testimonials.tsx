@@ -55,7 +55,7 @@ const Testimonials = () => {
   // Page config is the testimonial document with cardKey === 'page-config'
   const page = sanityTestimonials?.find((t: any) => t.cardKey === 'page-config');
 
-  const heroTitle       = page?.heroTitle       || "Student Success Stories";
+  const heroTitle       = page?.heroTitle       || "Student success stories";
   const heroDescription = page?.heroDescription || "Real stories from students who achieved their academic dreams with our guidance and support.";
 
   const stats = [

@@ -33,7 +33,7 @@ const defaultServices = [
   {
     cardKey: "admissions",
     iconName: "GraduationCap",
-    title: "Admissions Counseling",
+    title: "Admissions counseling",
     description: "Our experienced consultants will work with you to create a customized admissions strategy.",
     features: [
       "Identifying target schools based on your profile",
@@ -47,7 +47,7 @@ const defaultServices = [
   {
     cardKey: "test-prep",
     iconName: "BookOpen",
-    title: "Test Preparation",
+    title: "Test preparation",
     description: "Prepare with confidence for standardized tests with our expert tutors and personalized study plans.",
     features: [
       "SAT, ACT, GRE, GMAT preparation",
@@ -61,7 +61,7 @@ const defaultServices = [
   {
     cardKey: "application",
     iconName: "FileEdit",
-    title: "Application Assistance",
+    title: "Application assistance",
     description: "Navigate the complex university application process with ease and comprehensive support.",
     features: [
       "Essay writing and editing",
@@ -75,7 +75,7 @@ const defaultServices = [
   {
     cardKey: "scholarship",
     iconName: "Search",
-    title: "Scholarship Search",
+    title: "Scholarship search",
     description: "Discover scholarships and financial aid opportunities tailored to your profile.",
     features: [
       "Comprehensive scholarship database access",
@@ -89,7 +89,7 @@ const defaultServices = [
   {
     cardKey: "interview",
     iconName: "MessageSquare",
-    title: "Interview Coaching",
+    title: "Interview coaching",
     description: "Prepare for university interviews with mock sessions and personalized feedback.",
     features: [
       "Mock interview sessions",
@@ -107,7 +107,7 @@ const Services = () => {
 
   // Extract page config for hero title/subtitle
   const pageConfig   = sanityServices?.find((s: any) => s.cardKey === 'page-config');
-  const heroTitle    = pageConfig?.heroTitle    || "Our Services";
+  const heroTitle    = pageConfig?.heroTitle    || "Our services";
   const heroSubtitle = pageConfig?.heroSubtitle || "Comprehensive support throughout your university application journey, tailored to meet your unique needs and academic goals.";
 
   // Merge Sanity data with defaults — per-field fallbacks, no all-or-nothing bug

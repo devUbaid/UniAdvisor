@@ -121,5 +121,6 @@ export interface GalleryItem {
   icon: string
   image?: any  // Legacy single image field (for backward compatibility)
   images?: any[]  // New multiple images array
+  videoUrl?: string  // YouTube URL for video category cards
   order: number
 }

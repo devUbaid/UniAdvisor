@@ -198,7 +198,7 @@ const Resources = () => {
             viewport={{ once: true }}
             className="max-w-2xl mx-auto text-center"
           >
-            <h2>Stay Updated</h2>
+            <h2>Stay updated</h2>
             <p className="mt-4 text-muted-foreground">
               Subscribe to our newsletter for the latest tips, guides, and
               university admissions updates.

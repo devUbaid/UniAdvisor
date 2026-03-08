@@ -15,7 +15,7 @@ const Contact = () => {
   const { data: siteSettings } = useSiteSettings();
 
   // Page-level text — from contactPage, then hardcoded defaults
-  const heroTitle        = cp?.heroTitle          || "Contact Us";
+  const heroTitle        = cp?.heroTitle          || "Contact us";
   const heroDescription  = cp?.heroDescription    || "Ready to get started? Contact us today to schedule your consultation and take the first step toward your academic goals.";
   const formTitle        = cp?.formTitle          || "Send Us a Message";
   const contactInfoTitle = cp?.contactInfoTitle   || "Get in Touch";

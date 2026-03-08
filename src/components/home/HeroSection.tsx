@@ -72,7 +72,7 @@ const defaultSlides: (HeroSlide & { cardKey: string })[] = [
     stats: [
       { value: "2000+", label: "Happy Students"   },
       { value: "90%",   label: "Coverage Rate" },
-      { value: "100+",  label: "Universities"     },
+      { value: "300+",  label: "Universities"     },
     ],
     floatingCard2: { icon: <Users size={20} className="text-secondary" />, title: "Global Network", subtitle: "Worldwide Reach" },
     image: heroSlide3,

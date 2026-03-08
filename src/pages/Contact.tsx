@@ -17,8 +17,8 @@ const Contact = () => {
   // Page-level text — from contactPage, then hardcoded defaults
   const heroTitle        = cp?.heroTitle          || "Contact us";
   const heroDescription  = cp?.heroDescription    || "Ready to get started? Contact us today to schedule your consultation and take the first step toward your academic goals.";
-  const formTitle        = cp?.formTitle          || "Send Us a Message";
-  const contactInfoTitle = cp?.contactInfoTitle   || "Get in Touch";
+  const formTitle        = cp?.formTitle          || "Send us a message";
+  const contactInfoTitle = cp?.contactInfoTitle   || "Get in touch";
   const contactInfoDesc  = cp?.contactInfoDescription || "We're here to answer any questions you may have about our services. Reach out and we'll respond as soon as we can.";
 
   // Contact details — contactPage fields override, then fall back to Footer (siteSettings),
@@ -86,7 +86,7 @@ const Contact = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="section-padding bg-gradient-to-br from-primary/10 via-background to-secondary/5">
+      <section className="pt-12 pb-8 md:pt-28 md:pb-16 lg:pt-16 lg:pb-10 bg-gradient-to-br from-primary/10 via-background to-secondary/5">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -102,7 +102,7 @@ const Contact = () => {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="section-padding">
+      <section className="pt-6 pb-8 md:pt-16 md:pb-16 lg:pt-16 lg:pb-16">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Form */}

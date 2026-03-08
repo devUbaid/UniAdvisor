@@ -126,10 +126,10 @@ export const HeroSection = () => {
     api.on("select", () => setCurrent(api.selectedScrollSnap()));
   }, [api]);
 
-  // Auto-play — change slide every 6 seconds
+  // Auto-play — change slide every 8 seconds
   useEffect(() => {
     if (!api) return;
-    const interval = setInterval(() => api.scrollNext(), 6000);
+    const interval = setInterval(() => api.scrollNext(), 8000);
     return () => clearInterval(interval);
   }, [api]);
 

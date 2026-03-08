@@ -15,8 +15,6 @@ const defaultValues = [
 
 const defaultTeam = [
   { cardKey: "Arvind-Acharya",  name: "Arvind Acharya", role: "Founder & CEO",         bio: "Global Head | University Affiliations & Admissions New Rochelle, NY, USA.", image: arvindAcharyaImg },
-  { cardKey: "michael-chen",   name: "Michael Chen",       role: "Lead Consultant",       bio: "Stanford MBA graduate specializing in competitive admissions strategies and test preparation." },
-  { cardKey: "emily-rodriguez", name: "Emily Rodriguez",   role: "Admissions Specialist", bio: "Expert in essay writing and application review with experience at top-20 universities." },
 ];
 
 
@@ -41,8 +39,8 @@ const About = () => {
   ];
   const valuesTitle     = aboutPage?.valuesTitle     || "Our Values";
   const valuesSubtitle  = aboutPage?.valuesSubtitle  || "The principles that guide our work and define our commitment to students.";
-  const teamTitle       = aboutPage?.teamTitle       || "Meet Our Team";
-  const teamSubtitle    = aboutPage?.teamSubtitle    || "Experienced professionals dedicated to your success.";
+  const teamTitle       = aboutPage?.teamTitle       || "Meet Our Global Head";
+  const teamSubtitle    = aboutPage?.teamSubtitle    || "Experienced professional dedicated to your success.";
 
   const values = (() => {
     if (!sanityValues?.length) return defaultValues;
@@ -83,7 +81,7 @@ const About = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="section-padding bg-gradient-to-br from-primary/10 via-background to-secondary/5">
+      <section className="pt-12 pb-8 md:pt-28 md:pb-16 lg:pt-16 lg:pb-10 bg-gradient-to-br from-primary/10 via-background to-secondary/5">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -99,7 +97,7 @@ const About = () => {
       </section>
 
       {/* Mission */}
-      <section className="section-padding">
+      <section className="pt-6 pb-8 md:pt-16 md:pb-16 lg:pt-16 lg:pb-16">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div
@@ -133,7 +131,7 @@ const About = () => {
       </section>
 
       {/* Values */}
-      <section className="section-padding bg-muted/50">
+      <section className="pt-8 pb-8 md:pt-16 md:pb-16 lg:pt-16 lg:pb-16 bg-muted/50">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -170,7 +168,7 @@ const About = () => {
       </section>
 
       {/* Team */}
-      <section className="section-padding">
+      <section className="pt-8 pb-8 md:pt-16 md:pb-16 lg:pt-16 lg:pb-16">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -182,7 +180,7 @@ const About = () => {
             <p className="mt-3 md:mt-4 text-sm md:text-base text-muted-foreground">{teamSubtitle}</p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 lg:gap-8">
+          <div className="flex justify-center">
             {team.map((member: any, index: number) => (
               <motion.div
                 key={member.name}
@@ -190,28 +188,28 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="text-center"
+                className="text-center max-w-md w-full"
               >
                 {/* Photo or initials avatar */}
                 {member.image ? (
-                  <div className="w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full mx-auto mb-4 md:mb-5 lg:mb-6 overflow-hidden">
+                  <div className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full mx-auto mb-5 md:mb-6 lg:mb-8 overflow-hidden border-4 border-primary/20 shadow-lg">
                     <img
-                      src={typeof member.image === 'string' ? member.image : urlFor(member.image).width(128).height(128).fit("crop").url()}
+                      src={typeof member.image === 'string' ? member.image : urlFor(member.image).width(192).height(192).fit("crop").url()}
                       alt={member.name}
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   </div>
                 ) : (
-                  <div className="w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 mx-auto mb-4 md:mb-5 lg:mb-6 flex items-center justify-center">
-                    <span className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary/60">
+                  <div className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 mx-auto mb-5 md:mb-6 lg:mb-8 flex items-center justify-center border-4 border-primary/20 shadow-lg">
+                    <span className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary/60">
                       {member.name.split(' ').map((n: string) => n[0]).join('')}
                     </span>
                   </div>
                 )}
-                <h3 className="text-lg md:text-xl font-semibold">{member.name}</h3>
-                <div className="text-primary font-medium text-xs md:text-sm mt-1">{member.role}</div>
-                <p className="text-muted-foreground text-xs md:text-sm mt-2 md:mt-3">{member.bio}</p>
+                <h3 className="text-xl md:text-2xl lg:text-3xl font-semibold">{member.name}</h3>
+                <div className="text-primary font-medium text-sm md:text-base mt-2">{member.role}</div>
+                <p className="text-muted-foreground text-sm md:text-base mt-3 md:mt-4 leading-relaxed px-4">{member.bio}</p>
               </motion.div>
             ))}
           </div>

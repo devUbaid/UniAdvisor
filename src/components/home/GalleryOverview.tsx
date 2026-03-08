@@ -240,7 +240,7 @@ export const GalleryOverview = () => {
                       </div>
                     ) : firstImage ? (
                       // Image
-                      <div className="w-full h-40 md:h-48 rounded-lg overflow-hidden">
+                      <div className="w-full h-48 md:h-48 rounded-lg overflow-hidden">
                         <img
                           src={firstImage}
                           alt={item.title}
